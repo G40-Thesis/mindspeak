@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MINDSPEAK: Assessing Your English Level</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>  
+:root{
+  --page-bg:#f6fbff;
+  --card:#ffffff;
+  --deep:#0b63a8;
+  --soft:#eaf5ff;
+  --muted:#4b5563;
+  --radius:12px;
+  --fade:.45s;
+}
+*{box-sizing:border-box}
+body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--page-bg);margin:0;color:#0b1a2b}
+.container{max-width:1000px;margin:14px auto;padding:12px}
+
+/* header */
+.header{border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(10,40,80,0.06)}
+.banner{height:160px;background:url('https://scontent.fmnl4-2.fna.fbcdn.net/v/t39.30808-6/561348610_2268648656942350_3892868071114239144_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeEd45SJcvbRZCEq73FZzu-YJ45jXFKV6xEnjmNcUpXrEcNRXsh394I2ZqYIDibnTrJ3rDvUphMDuvn8p1DZ_ds1&_nc_ohc=mdyly6n-FB8Q7kNvwEkaUDU&_nc_oc=AdktUuPgfhay98klqLZzpwGUjjxxqDxxnnVEFNyCyv_WOROecggU-MATTu58abpWI_RIsRCS6JRiHnjcP9WU8fqA&_nc_zt=23&_nc_ht=scontent.fmnl4-2.fna&_nc_gid=zCxb_N6ZaT4SteOOHpfqQQ&oh=00_AfedhU2dOlUponm-YuIOeM9ju-wqxNNNuVOq7CXPnIpveQ&oe=68F54E5D') center/cover no-repeat}
+.titlebar{background:var(--deep);color:white;padding:12px 18px;text-align:center}
+.titlebar h1{margin:0;font-size:20px;letter-spacing:.4px}
+.titlebar p{margin:6px 0 0;font-size:13px;opacity:.95}
+
+/* layout */
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:14px}
+@media(max-width:880px){.layout{grid-template-columns:1fr}}
+
+/* left vertical buttons */
+.leftcol{display:flex;flex-direction:column;gap:12px}
+.leftbtn{background:var(--soft);border-radius:999px;padding:12px 16px;color:var(--deep);font-weight:700;border:1px solid rgba(11,99,168,0.09);cursor:pointer;display:flex;align-items:center;gap:12px;box-shadow:0 10px 20px rgba(11,99,168,0.03)}
+.leftbtn:hover{transform:translateX(6px);transition:transform .18s}
+.leftbtn.active{background:var(--deep);color:white}
+.leftbtn .dot{width:36px;height:36px;border-radius:10px;background:white;display:flex;align-items:center;justify-content:center;color:var(--deep);font-weight:800}
+
+/* main card */
+.card{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(10,40,80,0.04);min-height:520px;overflow:hidden}
+.fade-in{animation:fadeIn var(--fade) both}
+.fade-out{animation:fadeOut var(--fade) both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0;transform:translateY(8px)}}
+
+/* Welcome layout */
+.welcome-wrap{text-align:center;padding:8px}
+.welcome-title{font-size:28px;font-weight:800;color:var(--deep);margin:8px 0}
+.welcome-text{color:var(--muted);max-width:640px;margin:8px auto;line-height:1.6}
+.emoji-row{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.emoji{font-size:30px;animation:float 2s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.conquer{margin-top:14px;font-weight:800;color:var(--deep);font-size:18px}
+
+/* about */
+.about-box{background:linear-gradient(180deg,#f7fbff,#ffffff);padding:14px;border-radius:12px;border-left:6px solid var(--deep);color:var(--muted);max-width:900px;margin:0 auto}
+
+/* quiz */
+.instr{background:var(--soft);padding:12px;border-radius:12px;border-left:6px solid var(--deep);color:var(--muted)}
+.start-btn{background:var(--deep);color:white;padding:10px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:700;margin-top:10px}
+.quiz-area{margin-top:12px}
+.progress{color:var(--muted);font-size:13px;margin-bottom:10px}
+.qtitle{font-weight:700;margin-bottom:12px;font-size:18px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.choice{padding:14px;border-radius:12px;color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.06);transition:transform .12s}
+.choice:hover{transform:translateY(-6px)}
+.cA{background:linear-gradient(180deg,#cfefff,#9ad7ff)}
+.cB{background:linear-gradient(180deg,#d9f7e6,#8fe7b9);color:#033}
+.cC{background:linear-gradient(180deg,#fff1c8,#ffd47a);color:#222}
+.cD{background:linear-gradient(180deg,#ffd6d6,#ff9a9a)}
+
+/* result area */
+.result-wrap{margin-top:14px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.vcol{display:flex;flex-direction:column;gap:10px;width:220px}
+.small{padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.small.blue{background:#e6f6ff;color:var(--deep)}
+.small.green{background:#eaffef;color:#0b7c46}
+.small.pink{background:#fff0f6;color:#b4235a}
+.small.grey{background:#f2f6fb;color:#234}
+.panel-info{flex:1;background:linear-gradient(180deg,#fff,#fbfeff);padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.04);min-height:180px}
+.panel-info h3{margin:0 0 8px;color:var(--deep)}
+.panel-info p{color:var(--muted);white-space:pre-line}
+
+/* research */
+.research-row{display:flex;gap:12px;flex-direction:column}
+.members{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.member{display:flex;gap:12px;align-items:center;background:var(--soft);padding:8px;border-radius:10px}
+.member img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.member .mname{font-weight:700;color:#123}
+
+footer{margin-top:18px;background:var(--deep);color:white;padding:12px;border-radius:8px;text-align:center;font-size:13px}
+
+@media(max-width:720px){
+  .choices{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .leftcol{order:2}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="banner" role="img" aria-label="Header image"></div>
+    <div class="titlebar">
+      <h1>MINDSPEAK: ASSESSING YOUR ENGLISH LEVEL</h1>
+      <p>Language, Attitude, and Anxiety — a case in an English class discourse</p>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- Navigation -->
+    <div class="leftcol" aria-label="Navigation">
+      <button class="leftbtn active" id="btnWelcome" onclick="navTo('welcome')"><span class="dot">W</span> Welcome</button>
+      <button class="leftbtn" id="btnAbout" onclick="navTo('about')"><span class="dot">A</span> About</button>
+      <button class="leftbtn" id="btnGame" onclick="navTo('game')"><span class="dot">G</span> Games</button>
+      <button class="leftbtn" id="btnResearch" onclick="navTo('research')"><span class="dot">R</span> Research Info</button>
+    </div>
+
+    <div class="card" id="mainCard">
+      <!-- WELCOME -->
+      <div id="welcome" class="fade-in">
+        <div class="welcome-wrap">
+          <div class="welcome-title"><strong>WELCOME!</strong></div>
+          <div class="welcome-text">
+            Test your English skills, explore your attitude and anxiety, and get tips to boost your confidence. Take the quiz, see your results, and unlock strategies to level up your English!
+          </div>
+          <div class="emoji-row" aria-hidden="true">
+            <div class="emoji">😭</div>
+            <div class="emoji">😍</div>
+            <div class="emoji">😯</div>
+            <div class="emoji">😅</div>
+            <div class="emoji">😁</div>
+            <div class="emoji">😠</div>
+          </div>
+          <div class="conquer"><strong>LET'S CONQUER YOUR FEAR!</strong></div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div id="about" style="display:none">
+        <div class="about-box fade-in">
+          <h3 style="color:var(--deep)"><strong>About</strong></h3>
+          <p>This website (MindSpeak) helps second-year BSEd English majors reflect on how they use English, their attitude toward the language, and any speaking-related anxiety. The tool measures three areas: language use, attitude, and anxiety, and gives tailored suggestions teachers and students can use to improve classroom participation and confidence.</p>
+          <p><strong>Purpose:</strong> To identify barriers to speaking in English in class and provide practical strategies teachers and students can use to make classroom discourse more supportive and student-centered.</p>
+          <p><strong>Significance:</strong> Results can help learners recognize the source of their anxiety, help teachers design lower-pressure speaking tasks, and help school administrators plan support for emotional well-being.</p>
+        </div>
+      </div>
+
+      <!-- GAME -->
+      <div id="game" style="display:none">
+        <div class="instr fade-in">
+          <strong>Instructions</strong>
+          <p style="margin:8px 0;color:var(--muted)">There are 3 categories (Language Use, Attitude, Anxiety). Each category has 10 questions. Choose the letter A–D that best describes how you usually feel or act in English class. Scores: A = 4, B = 3, C = 2, D = 1. At the end you'll see your scores, level, emoji, confetti, and tailored guidance.</p>
+          <button class="start-btn" onclick="startQuiz()">Start Game</button>
+        </div>
+        <div id="quizArea" class="quiz-area" style="display:none">
+          <div class="progress"><strong id="catLabel">Category</strong> — Question <span id="qNo">1</span>/10</div>
+          <div class="qtitle" id="qText">Question text</div>
+          <div class="choices" id="choices"></div>
+        </div>
+        <div id="resultWrap" style="display:none" class="fade-in">
+          <div class="result-wrap">
+            <div class="vcol" id="resultButtons" style="display:none">
+              <button class="small blue" onclick="showResultText('desc')">📘 Description</button>
+              <button class="small green" onclick="showResultText('strategies')">🧭 Strategies</button>
+              <button class="small pink" onclick="showResultText('tips')">💡 Tips</button>
+              <button class="small grey" onclick="showResultText('guide')">👩‍🏫 Teacher's Guide</button>
+              <button class="small blue" onclick="showResultText('overall')">📊 Overall Learnings</button>
+            </div>
+            <div class="panel-info" id="resultPanel">
+              <h3 id="resultTitle">Your Result</h3>
+              <p id="resultBody">Finish the quiz to see your detailed results and suggestions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESEARCH -->
+      <div id="research" style="display:none">
+        <div class="research-row fade-in">
+          <div style="background:var(--soft);padding:12px;border-radius:10px">
+            <strong>Abstract</strong>
+            <p style="margin:8px 0;color:var(--muted)">This study explores how language use, attitude, and anxiety influence English class discourse among second-year BSEd English majors. Findings are intended to inform classroom strategies that support student participation and emotional well-being.</p>
+          </div>
+          <div style="margin-top:8px">
+            <button class="start-btn" onclick="downloadPlaceholder()">Download Research File</button>
+          </div>
+          <div style="margin-top:8px">
+            <button class="start-btn" onclick="toggleMembers()">Members</button>
+          </div>
+          <div id="members" style="display:none" class="members">
+            <div class="member"><img src="https://ui-avatars.com/api/?name=Mary+Rose+Coguiron&background=0077cc&color=fff" alt=""><div class="mname">Coguiron, Mary Rose M.</div></div>
+            <div class="member"><img src="https://ui-avatars.com/api/?name=Angela+Erguiza&background=0b8f6e&color=fff" alt=""><div class="mname">Erguiza, Angela V.</div></div>
+            <div class="member"><img src="https://ui-avatars.com/api/?name=Jessa+Balang&background=5a7be6&color=fff" alt=""><div class="mname">Balang, Jessa D.</div></div>
+            <div class="member"><img src="https://ui-avatars.com/api/?name=Pauline+Bobis&background=e85d75&color=fff" alt=""><div class="mname">Bobis, Pauline B.</div></div>
+            <div class="member"><img src="https://ui-avatars.com/api/?name=Dianna+Bonador&background=ffb84d&color=fff" alt=""><div class="mname">Bonador, Dianna D.</div></div>
+            <div class="member"><img src="https://ui-avatars.com/api/?name=Andrea+Botor&background=3aa57a&color=fff" alt=""><div class="mname">Botor, Andrea Faith B.</div></div>
+            <div class="member"><img src="https://ui-avatars.com/api/?name=Jessa+Obias&background=8b5cf6&color=fff" alt=""><div class="mname">Obias, Jessa B.</div></div>
+            <div class="member"><img src="https://ui-avatars.com/api/?name=Ma+Mikyla+Vasquez&background=2b90d9&color=fff" alt=""><div class="mname">Vasquez, Ma. Mikyla M.</div></div>
+            <div class="member"><img src="https://ui-avatars.com/api/?name=BSEd-3O&background=6bb4ff&color=fff" alt=""><div class="mname">BSEd-3O</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    All rights reserved GROUP 40 - LANGUAGE, ATTITUDE, AND ANXIETY: A CASE IN AN ENGLISH CLASS DISCOURSE.
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+// --- Navigation ---
+let currentSection='welcome';
+function navTo(toId){
+  if(toId===currentSection) return;
+  document.querySelectorAll('.leftbtn').forEach(b=>b.classList.remove('active'));
+  if(toId==='about') document.getElementById('btnAbout').classList.add('active');
+  if(toId==='game') document.getElementById('btnGame').classList.add('active');
+  if(toId==='research') document.getElementById('btnResearch').classList.add('active');
+  if(toId==='welcome') document.getElementById('btnWelcome').classList.add('active');
+
+  const fromEl=document.getElementById(currentSection);
+  const toEl=document.getElementById(toId);
+
+  fromEl.classList.remove('fade-in'); fromEl.classList.add('fade-out');
+  setTimeout(()=>{
+    fromEl.style.display='none'; fromEl.classList.remove('fade-out');
+    toEl.style.display='block'; toEl.classList.add('fade-in');
+    currentSection=toId;
+  },400);
+}
+
+// --- Research Members toggle ---
+function toggleMembers(){
+  const mem=document.getElementById('members');
+  mem.style.display=(mem.style.display==='none')?'flex':'none';
+}
+
+// --- Placeholder for file download ---
+function downloadPlaceholder(){
+  alert("Download Research File Placeholder");
+}
+
+// --- Quiz Logic ---
+const quizCategories = [
+  {
+    name:"Language Use",
+    questions:[
+      {q:"When my teacher asks questions in English, I usually…", choices:["Answer confidently in English","Try to answer but sometimes switch to my native language","Wait for others to answer first","Stay quiet because I’m unsure what to say"], values:[4,3,2,1]},
+      {q:"In group discussions, I…", choices:["Lead the conversation in English","Speak English most of the time","Speak a mix of English and my native language","Rarely speak English unless required"], values:[4,3,2,1]},
+      {q:"I feel confident reading English texts aloud in class.", choices:["Always confident","Mostly confident","Sometimes hesitant","Very hesitant"], values:[4,3,2,1]},
+      {q:"I ask questions in English when I don't understand something.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I participate actively in English class activities.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I correct my own mistakes in English.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I feel comfortable answering in English in front of the class.", choices:["Very comfortable","Somewhat comfortable","Sometimes nervous","Very nervous"], values:[4,3,2,1]},
+      {q:"I try to use new English words I learn in class.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I prefer speaking English over my native language during class discussions.", choices:["Strongly agree","Agree","Disagree","Strongly disagree"], values:[4,3,2,1]},
+      {q:"I review my English notes after class regularly.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]}
+    ]
+  },
+  {
+    name:"Attitude",
+    questions:[
+      {q:"I enjoy speaking English in class.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I feel motivated to improve my English skills.", choices:["Very motivated","Moderately motivated","Sometimes motivated","Not motivated"], values:[4,3,2,1]},
+      {q:"I feel confident sharing opinions in English.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I believe English is important for my future.", choices:["Strongly agree","Agree","Disagree","Strongly disagree"], values:[4,3,2,1]},
+      {q:"I enjoy participating in English class activities.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I see mistakes as learning opportunities.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I encourage peers to speak English.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I feel proud when I speak English correctly.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I stay positive even when I struggle with English.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]},
+      {q:"I enjoy learning new English vocabulary.", choices:["Always","Often","Sometimes","Rarely"], values:[4,3,2,1]}
+    ]
+  },
+  {
+    name:"Anxiety",
+    questions:[
+      {q:"I feel nervous speaking English in front of the class.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I worry about making mistakes when speaking English.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I hesitate to answer questions in English.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I feel my heart race when speaking English.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I avoid speaking English if I can.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I feel anxious when peers speak better English than me.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I worry about pronunciation errors.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I get nervous when answering in English spontaneously.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I avoid participating in English activities.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]},
+      {q:"I feel anxious when called on to speak in English.", choices:["Never","Sometimes","Often","Always"], values:[4,3,2,1]}
+    ]
+  }
+];
+
+let currentCat=0, currentQ=0, totalScore=[0,0,0];
+
+function startQuiz(){
+  document.querySelector('.instr').style.display='none';
+  document.getElementById('quizArea').style.display='block';
+  currentCat=0; currentQ=0; totalScore=[0,0,0];
+  showQuestion();
+}
+
+function showQuestion(){
+  const cat=quizCategories[currentCat];
+  const qData=cat.questions[currentQ];
+  document.getElementById('catLabel').innerText = cat.name;
+  document.getElementById('qNo').innerText = currentQ+1;
+  document.getElementById('qText').innerText = qData.q;
+
+  const choicesDiv=document.getElementById('choices');
+  choicesDiv.innerHTML='';
+  qData.choices.forEach((c,i)=>{
+    const btn=document.createElement('div');
+    btn.className='choice '+['cA','cB','cC','cD'][i];
+    btn.innerText=c;
+    btn.onclick=()=>selectAnswer(qData.values[i]);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(val){
+  totalScore[currentCat]+=val;
+  currentQ++;
+  if(currentQ<quizCategories[currentCat].questions.length){
+    showQuestion();
+  } else {
+    currentCat++;
+    currentQ=0;
+    if(currentCat<quizCategories.length){
+      showQuestion();
+    } else {
+      showFinalResult();
+    }
+  }
+}
+
+function showFinalResult(){
+  document.getElementById('quizArea').style.display='none';
+  document.getElementById('resultWrap').style.display='flex';
+  document.getElementById('resultButtons').style.display='flex';
+
+  const categories=['Language Use','Attitude','Anxiety'];
+  const avgScores=totalScore.map((s)=>s/10);
+
+  // determine overall level based on average
+  let overallScore = avgScores.reduce((a,b)=>a+b,0)/3;
+  let level='', desc='', strategies='', tips='', guide='', overall='';
+
+  if(overallScore>=3.51){
+    level="Excellent";
+    desc="You have a strong command of English, positive attitude, and low anxiety.";
+    strategies="Continue active participation, challenge yourself with advanced tasks, engage peers.";
+    tips="Keep practicing daily, watch and read English content, join discussions.";
+    guide="Encourage student-led activities; provide advanced tasks for growth.";
+    overall="You are confident in all three areas.";
+  } else if(overallScore>=2.51){
+    level="Good";
+    desc="You are competent but still have areas to improve.";
+    strategies="Practice speaking more, positive reinforcement, expand vocabulary.";
+    tips="Gradual practice, reading, listening, and speaking exercises.";
+    guide="Assign scaffolded tasks and monitor student progress.";
+    overall="Good foundation with room to improve.";
+  } else if(overallScore>=1.51){
+    level="Fair";
+    desc="Basic skills present, needs more practice and confidence.";
+    strategies="Pair work, guided exercises, vocabulary building.";
+    tips="Regular practice, positive mindset, participate actively.";
+    guide="Provide step-by-step guidance and reassurance.";
+    overall="Developing skills; needs consistent support.";
+  } else {
+    level="Poor";
+    desc="Struggling in one or more areas; needs intensive support.";
+    strategies="Start with basic tasks, supportive environment, daily practice.";
+    tips="Encourage small successes, stay patient, reduce pressure.";
+    guide="Offer one-on-one guidance and scaffolded tasks.";
+    overall="Requires structured support and continuous guidance.";
+  }
+
+  document.getElementById('resultTitle').innerText = level;
+  document.getElementById('resultBody').innerText = "Click the buttons to view detailed results.";
+
+  window.resultData={desc, strategies, tips, guide, overall};
+
+  confetti({particleCount:100,spread:70,origin:{y:0.6}});
+}
+
+function showResultText(key){
+  const panel=document.getElementById('resultPanel');
+  panel.innerHTML=`<h3>${key.charAt(0).toUpperCase()+key.slice(1)}</h3><p>${window.resultData[key]}</p>`;
+}
+</script>
+</body>
+</html>
